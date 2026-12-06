@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { productCategories, products } from '../data/mockData';
+---
+
+<BaseLayout
+  title="Product | Koleksi Kopi Botol NISMARA"
+  description="Katalog lengkap kopi botol artisan NISMARA: Signature Milk Coffee, Black & Cold Brew, hingga Family Pack 1 Liter lengkap dengan komposisi dan tasting notes."
+>
+  <section class="border-b border-stonehair bg-alabaster py-12 md:py-16">
+    <div class="editorial-container">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <SectionHeader
+          headingTag="h1"
+          title="Koleksi Kopi Botol NISMARA"
+          subtitle="Seluruh varian diseduh segar tanpa pengawet buatan. Klik Detail & Komposisi pada tiap botol untuk melihat asal biji, bahan, serta saran penyimpanan."
+        />
+        <p class="text-sm text-charcoal-muted lg:text-right">
+          Tersedia ukuran 250 ml dan 1000 ml.<br />
+          Simpan dingin pada suhu 4°C.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 md:py-14">
+    <div class="editorial-container">
+      <div class="flex flex-col gap-5 border-b border-stonehair pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="mb-2.5 text-xs font-semibold text-forest-dark">
+            Filter Kategori
+          </p>
+          <div
+            role="group"
+            aria-label="Filter kategori produk kopi"
+            class="flex flex-wrap gap-2"
+          >
+            {
+              productCategories.map((category, index) => (
+                <button
+                  type="button"
+                  data-filter-category={category}
+                  aria-pressed={index === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'min-h-[44px] rounded-md border px-4 py-2 text-sm font-medium transition-colors',
+                    index === 0
+                      ? 'border-forest bg-forest text-white'
+                      : 'border-stonehair bg-white text-charcoal hover:border-forest hover:bg-sage-soft',
+                  ]}
+                >
+                  {category}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="w-full lg:w-72">
+          <label
+            for="product-search"
+            class="mb-2 block text-xs font-semibold text-forest-dark"
+          >
+            Cari varian atau tasting notes
+          </label>
+          <input
+            id="product-search"
+            type="search"
+            placeholder="Contoh: Aren, Gayo, Matcha..."
+            class="min-h-[44px] w-full rounded-md border border-stonehair bg-white px-3.5 py-2 text-sm text-charcoal placeholder:text-charcoal-muted/75 focus:border-forest"
+          />
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between text-sm text-charcoal-muted">
+        <p id="catalog-status" aria-live="polite">
+          Menampilkan {products.length} dari {products.length} varian kopi botol.
+        </p>
+      </div>
+
+      <div
+        id="catalog-grid"
+        class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7"
+      >
+        {
+          products.map((product) => (
+            <div
+              data-catalog-item
+              data-category={product.category}
+              data-search-text={`${product.name} ${product.category} ${product.notes.join(' ')} ${product.origin} ${product.description}`.toLowerCase()}
+            >
+              <ProductCard product={product} emphasis="standard" />
+            </div>
+          ))
+        }
+      </div>
+
+      <div
+        id="catalog-empty-state"
+        hidden
+        class="mt-8 rounded-lg border border-stonehair bg-white px-6 py-12 text-center"
+      >
+        <h2 class="font-serif text-3xl text-forest-ink">
+          Varian tidak ditemukan
+        </h2>
+        <p class="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-charcoal-muted">
+          Tidak ada produk yang sesuai dengan kombinasi kategori dan kata kunci pencarian Anda.
+        </p>
+        <button
+          type="button"
+          id="reset-catalog-filters"
+          class="btn-secondary mt-6"
+        >
+          Tampilkan Semua Produk
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-6 md:pt-10" data-reveal>
+    <div class="editorial-container">
+      <div class="grid gap-6 rounded-lg border border-stonehair bg-sage-soft p-6 md:grid-cols-2 md:p-8">
+        <div>
+          <h2 class="font-serif text-2xl font-medium text-forest-ink">
+            Panduan Penyimpanan Botol
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-charcoal">
+            Karena seluruh varian NISMARA dibuat tanpa bahan pengawet, simpan botol langsung di dalam kulkas bersuhu sekitar 4°C segera setelah diterima. Varian berbasis susu terbaik dinikmati dalam 4 hingga 5 hari, sedangkan varian Black &amp; Cold Brew hingga 7 hari.
+          </p>
+        </div>
+        <div class="flex flex-col justify-between gap-4 border-t border-forest/15 pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+          <div>
+            <h2 class="font-serif text-2xl font-medium text-forest-ink">
+              Kebutuhan Acara atau Hampers?
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal">
+              Untuk pemesanan dalam jumlah banyak, pertemuan kantor, atau bingkisan khusus, tim dapur kami siap membantu penyesuaian jadwal seduh.
+            </p>
+          </div>
+          <div>
+            <a href="/contact" class="btn-secondary">
+              Diskusikan Pesanan Acara
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-filter-category]')
+  );
+  const searchInput = document.getElementById('product-search') as HTMLInputElement | null;
+  const catalogItems = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-catalog-item]')
+  );
+  const statusEl = document.getElementById('catalog-status');
+  const emptyStateEl = document.getElementById('catalog-empty-state');
+  const resetBtn = document.getElementById('reset-catalog-filters');
+
+  let activeCategory = 'Semua Produk';
+  let searchQuery = '';
+
+  function updateButtonStyles(): void {
+    for (const btn of filterButtons) {
+      const cat = btn.getAttribute('data-filter-category') ?? '';
+      const isSelected = cat === activeCategory;
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      if (isSelected) {
+        btn.classList.remove('border-stonehair', 'bg-white', 'text-charcoal', 'hover:border-forest', 'hover:bg-sage-soft');
+        btn.classList.add('border-forest', 'bg-forest', 'text-white');
+      } else {
+        btn.classList.remove('border-forest', 'bg-forest', 'text-white');
+        btn.classList.add('border-stonehair', 'bg-white', 'text-charcoal', 'hover:border-forest', 'hover:bg-sage-soft');
+      }
+    }
+  }
+
+  function applyFilters(): void {
+    const query = searchQuery.trim().toLowerCase();
+    let visibleCount = 0;
+
+    for (const item of catalogItems) {
+      const itemCat = item.getAttribute('data-category') ?? '';
+      const haystack = item.getAttribute('data-search-text') ?? '';
+      const matchesCat = activeCategory === 'Semua Produk' || itemCat === activeCategory;
+      const matchesQuery = query === '' || haystack.includes(query);
+      const visible = matchesCat && matchesQuery;
+
+      item.hidden = !visible;
+      if (visible) visibleCount += 1;
+    }
+
+    if (statusEl) {
+      statusEl.textContent = `Menampilkan ${visibleCount} dari ${catalogItems.length} varian kopi botol.`;
+    }
+    if (emptyStateEl) {
+      emptyStateEl.hidden = visibleCount > 0;
+    }
+  }
+
+  for (const btn of filterButtons) {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.getAttribute('data-filter-category') ?? 'Semua Produk';
+      updateButtonStyles();
+      applyFilters();
+    });
+  }
+
+  searchInput?.addEventListener('input', () => {
+    searchQuery = searchInput.value;
+    applyFilters();
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeCategory = 'Semua Produk';
+    searchQuery = '';
+    if (searchInput) searchInput.value = '';
+    updateButtonStyles();
+    applyFilters();
+  });
+</script>

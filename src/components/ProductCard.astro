@@ -1,0 +1,100 @@
+---
+import type { Product } from '../data/mockData';
+import { formatRupiah } from '../data/mockData';
+
+interface Props {
+  product: Product;
+  emphasis?: 'flagship' | 'standard';
+}
+
+const { product, emphasis = 'standard' } = Astro.props;
+const isFlagship = emphasis === 'flagship';
+---
+
+<article
+  data-product-card
+  data-category={product.category}
+  data-product-id={product.id}
+  class:list={[
+    'group flex flex-col border border-stonehair bg-white transition-colors duration-200 hover:border-sage',
+    isFlagship ? 'rounded-lg md:grid md:grid-cols-12 md:overflow-hidden' : 'rounded-md overflow-hidden',
+  ]}
+>
+  <div
+    class:list={[
+      'relative overflow-hidden bg-alabaster-warm',
+      isFlagship ? 'aspect-[4/3] md:col-span-6 md:aspect-auto md:min-h-[380px]' : 'aspect-[3/4]',
+    ]}
+  >
+    <img
+      src={product.image}
+      alt={product.imageAlt}
+      width="900"
+      height="1200"
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+    />
+    {
+      product.isBestSeller && (
+        <span class="absolute left-3.5 top-3.5 rounded-sm bg-gold px-2.5 py-1 text-xs font-semibold text-charcoal">
+          Best Seller
+        </span>
+      )
+    }
+  </div>
+
+  <div
+    class:list={[
+      'flex flex-1 flex-col justify-between p-5 md:p-6',
+      isFlagship && 'md:col-span-6 md:p-8',
+    ]}
+  >
+    <div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-charcoal-muted">
+        <span>{product.category}</span>
+        <span class="rounded-sm bg-sage-soft px-2 py-0.5 text-forest-dark">
+          {product.volume}
+        </span>
+      </div>
+
+      <h3 class:list={['mt-2.5 font-serif text-forest-ink', isFlagship ? 'text-3xl md:text-[2.15rem] leading-tight' : 'display-card']}>
+        {product.name}
+      </h3>
+
+      <p class="mt-2.5 text-sm leading-relaxed text-charcoal-muted md:text-[0.9375rem]">
+        {product.description}
+      </p>
+
+      <p class="mt-3 text-xs font-medium text-gold-ink">
+        Tasting notes: {product.notes.join(' · ')}
+      </p>
+    </div>
+
+    <div class="mt-6 border-t border-stonehair pt-4">
+      <div class="flex items-baseline justify-between gap-2">
+        <span class="text-xs text-charcoal-muted">Harga satuan</span>
+        <span class="font-serif text-2xl font-semibold text-charcoal">
+          {formatRupiah(product.price)}
+        </span>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <button
+          type="button"
+          data-open-product={product.id}
+          class="btn-secondary flex-1 text-sm"
+        >
+          Detail &amp; Komposisi
+        </button>
+        <button
+          type="button"
+          data-add-cart={product.id}
+          class="btn-primary flex-1 text-sm"
+        >
+          Tambah ke Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+</article>

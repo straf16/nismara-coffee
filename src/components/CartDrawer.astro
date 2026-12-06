@@ -1,0 +1,114 @@
+---
+---
+
+<div
+  id="cart-drawer-backdrop"
+  hidden
+  class="fixed inset-0 z-50 flex justify-end bg-charcoal/50"
+>
+  <aside
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    class="flex h-full w-full max-w-md flex-col border-l border-stonehair bg-alabaster shadow-xl"
+  >
+    <div class="flex items-center justify-between border-b border-stonehair px-6 py-4">
+      <div>
+        <h2 id="cart-drawer-title" class="font-serif text-2xl font-medium text-forest-ink">
+          Keranjang Demo
+        </h2>
+        <p class="text-xs text-charcoal-muted">
+          Simulasi pemesanan lokal tanpa transaksi pembayaran
+        </p>
+      </div>
+      <button
+        type="button"
+        id="close-cart-btn"
+        aria-label="Tutup keranjang demo"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-stonehair bg-white text-charcoal transition-colors hover:border-forest hover:bg-sage-soft"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-6 py-5">
+      <div id="cart-empty-state" class="rounded-md border border-stonehair bg-white p-6 text-center">
+        <p class="font-serif text-xl text-forest-ink">Keranjang masih kosong</p>
+        <p class="mt-2 text-sm leading-relaxed text-charcoal-muted">
+          Belum ada botol kopi yang dipilih. Tambahkan varian favorit Anda dari halaman katalog untuk mencoba simulasi pesanan.
+        </p>
+        <a href="/products" class="btn-secondary mt-5 w-full">
+          Lihat Katalog Kopi
+        </a>
+      </div>
+
+      <div id="cart-loading-state" hidden class="rounded-md border border-stonehair bg-white p-6 text-center">
+        <p class="text-sm font-medium text-forest-dark">
+          Menyiapkan ringkasan pesanan demo...
+        </p>
+      </div>
+
+      <div id="cart-error-state" hidden class="rounded-md border border-red-800/30 bg-red-50 p-4 text-sm text-red-900">
+        <p class="font-semibold">Penyimpanan lokal tidak tersedia</p>
+        <p class="mt-1">
+          Keranjang tetap berjalan selama halaman terbuka, namun tidak tersimpan otomatis saat browser ditutup.
+        </p>
+      </div>
+
+      <div
+        id="cart-checkout-success"
+        hidden
+        role="status"
+        class="mb-4 rounded-md border border-forest/30 bg-sage-soft p-5 text-sm text-forest-ink"
+      >
+        <p class="font-serif text-xl font-medium text-forest-ink">
+          Simulasi pesanan tercatat
+        </p>
+        <p id="cart-checkout-summary" class="mt-2 leading-relaxed text-charcoal"></p>
+        <p class="mt-2 text-xs text-charcoal-muted">
+          Catatan: ini adalah mode demo statis tanpa pemrosesan pembayaran sungguhan.
+        </p>
+      </div>
+
+      <ul id="cart-items-list" class="space-y-4"></ul>
+    </div>
+
+    <div id="cart-footer" hidden class="border-t border-stonehair bg-white px-6 py-5">
+      <div class="flex items-baseline justify-between">
+        <span class="text-sm text-charcoal-muted">Estimasi subtotal</span>
+        <span id="cart-subtotal" class="font-serif text-2xl font-semibold text-charcoal">
+          Rp 0
+        </span>
+      </div>
+      <div class="mt-4 flex flex-col gap-2.5">
+        <button type="button" id="cart-checkout-btn" class="btn-primary w-full">
+          Simulasi Pesan Sekarang
+        </button>
+        <button type="button" id="cart-clear-btn" class="btn-secondary w-full text-sm">
+          Kosongkan Keranjang
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div
+  id="nismara-toast"
+  role="status"
+  aria-live="polite"
+  hidden
+  class="fixed bottom-5 right-5 z-50 max-w-sm rounded-md border border-forest bg-forest-dark px-4 py-3 text-sm text-alabaster shadow-lg"
+>
+</div>

@@ -1,0 +1,182 @@
+---
+import { navigationLinks, brandInfo } from '../data/mockData';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === '/') {
+    return currentPath === '/' || currentPath === '';
+  }
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-stonehair bg-alabaster/95 backdrop-blur-sm">
+  <div class="editorial-container flex h-[68px] items-center justify-between gap-4 md:h-[76px]">
+    <a
+      href="/"
+      class="inline-flex min-h-[44px] items-center gap-2.5 py-1 text-forest-dark transition-colors hover:text-charcoal"
+      aria-label={`${brandInfo.fullName}, kembali ke beranda`}
+    >
+      <img
+        src="/images/logo-mark.png"
+        alt=""
+        aria-hidden="true"
+        width="40"
+        height="28"
+        class="h-7 w-auto object-contain md:h-8"
+      />
+      <span class="font-serif text-[1.45rem] font-semibold tracking-[0.08em] text-forest-dark md:text-[1.6rem]">
+        {brandInfo.name}
+      </span>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden items-center gap-1 md:flex">
+      {
+        navigationLinks.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'relative inline-flex min-h-[44px] items-center px-4 text-[0.9375rem] transition-colors',
+                active
+                  ? 'font-semibold text-forest-ink'
+                  : 'font-normal text-charcoal-muted hover:text-charcoal',
+              ]}
+            >
+              <span>{item.label}</span>
+              {active && (
+                <span
+                  aria-hidden="true"
+                  class="absolute inset-x-4 bottom-1.5 h-[2px] bg-gold-warm"
+                />
+              )}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="open-cart-btn"
+        aria-label="Buka keranjang pesanan demo"
+        aria-controls="cart-drawer"
+        aria-expanded="false"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-md border border-stonehair bg-white px-3 text-sm font-medium text-charcoal transition-colors hover:border-forest hover:bg-sage-soft active:bg-sage-tint"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path d="M5.5 8.5h13l-1 11.5h-11l-1-11.5Z" />
+          <path d="M9 8.5V6.5a3 3 0 0 1 6 0v2" />
+        </svg>
+        <span class="hidden sm:inline">Keranjang</span>
+        <span
+          id="nav-cart-count"
+          class="inline-flex min-w-[22px] items-center justify-center rounded-sm bg-forest px-1.5 py-0.5 text-xs font-semibold text-white"
+        >
+          0
+        </span>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-label="Buka menu navigasi"
+        aria-controls="mobile-nav-panel"
+        aria-expanded="false"
+        class="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-stonehair bg-white px-3 text-sm font-medium text-charcoal transition-colors hover:border-forest hover:bg-sage-soft active:bg-sage-tint md:hidden"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="8" x2="20" y2="8" />
+          <line x1="4" y1="16" x2="20" y2="16" />
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-panel"
+    hidden
+    class="border-t border-stonehair bg-alabaster md:hidden"
+  >
+    <nav aria-label="Navigasi seluler" class="editorial-container flex flex-col py-3">
+      {
+        navigationLinks.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'flex min-h-[48px] items-center justify-between border-b border-stonehair/70 px-1 text-base last:border-b-0',
+                active
+                  ? 'font-semibold text-forest-ink'
+                  : 'text-charcoal-muted hover:text-charcoal',
+              ]}
+            >
+              <span>{item.label}</span>
+              {active && (
+                <span class="text-xs font-medium text-gold-ink">Halaman ini</span>
+              )}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-toggle');
+  const menuPanel = document.getElementById('mobile-nav-panel');
+
+  if (menuBtn && menuPanel) {
+    const closeMenu = (restoreFocus = false) => {
+      menuPanel.hidden = true;
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Buka menu navigasi');
+      if (restoreFocus) menuBtn.focus();
+    };
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !menuPanel.hidden;
+      if (isOpen) {
+        closeMenu(false);
+      } else {
+        menuPanel.hidden = false;
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuBtn.setAttribute('aria-label', 'Tutup menu navigasi');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menuPanel.hidden) {
+        closeMenu(true);
+      }
+    });
+  }
+</script>

@@ -1,0 +1,95 @@
+---
+import { brandInfo, contactInfo, navigationLinks } from '../data/mockData';
+---
+
+<footer class="surface-forest mt-20 bg-forest text-alabaster md:mt-28">
+  <div class="editorial-container py-14 md:py-16">
+    <div class="grid gap-12 md:grid-cols-12 md:gap-10">
+      <div class="md:col-span-5">
+        <a
+          href="/"
+          class="inline-flex min-h-[44px] items-center"
+          aria-label={`${brandInfo.fullName}, kembali ke beranda`}
+        >
+          <img
+            src="/images/logo-mono-white.png"
+            alt="Logo monokrom putih NISMARA"
+            width="148"
+            height="112"
+            loading="lazy"
+            class="h-24 w-auto object-contain"
+          />
+        </a>
+        <p class="mt-4 font-serif text-xl italic text-gold-light">
+          "{brandInfo.tagline}"
+        </p>
+        <p class="mt-3 max-w-sm text-sm leading-relaxed text-alabaster/90">
+          {contactInfo.demoNotice}
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <h2 class="font-serif text-xl font-medium text-gold-light">Halaman</h2>
+        <ul class="mt-4 space-y-1">
+          {
+            navigationLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-flex min-h-[44px] items-center text-sm text-alabaster transition-colors hover:text-gold-light"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h2 class="font-serif text-xl font-medium text-gold-light">
+          Roastery &amp; Kontak
+        </h2>
+        <address class="mt-4 space-y-3 text-sm not-italic leading-relaxed text-alabaster/95">
+          <p>{contactInfo.address}</p>
+          <p class="text-gold-light">{contactInfo.hours}</p>
+          <div class="flex flex-col items-start gap-1 pt-1">
+            <a
+              href={`mailto:${contactInfo.email}`}
+              class="inline-flex min-h-[44px] items-center underline decoration-gold-light/60 underline-offset-4 transition-colors hover:text-gold-light"
+            >
+              {contactInfo.email}
+            </a>
+            <a
+              href={contactInfo.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center underline decoration-gold-light/60 underline-offset-4 transition-colors hover:text-gold-light"
+            >
+              WhatsApp: {contactInfo.phone}
+            </a>
+          </div>
+        </address>
+        <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/15 pt-4">
+          {
+            contactInfo.socials.map((social) => (
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center text-sm text-alabaster transition-colors hover:text-gold-light"
+              >
+                {social.platform}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-alabaster/85 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {brandInfo.established} {brandInfo.fullName}. Seluruh hak cipta dilindungi.</p>
+      <p>Kopi Botol Artisan Nusantara (Prototipe Demo)</p>
+    </div>
+  </div>
+</footer>

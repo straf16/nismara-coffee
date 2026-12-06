@@ -1,0 +1,50 @@
+---
+interface Props {
+  index?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  headingTag?: 'h1' | 'h2';
+}
+
+const {
+  index,
+  title,
+  subtitle,
+  align = 'left',
+  headingTag = 'h2',
+} = Astro.props;
+
+const Heading = headingTag;
+---
+
+<div class:list={['max-w-2xl', align === 'center' && 'mx-auto text-center']}>
+  {
+    index && (
+      <div
+        class:list={[
+          'mb-3 flex items-center gap-3',
+          align === 'center' && 'justify-center',
+        ]}
+      >
+        <span class="font-serif text-lg italic text-gold-ink">{index}</span>
+        <span aria-hidden="true" class="h-px w-10 bg-gold-warm/60" />
+      </div>
+    )
+  }
+  <Heading
+    class:list={[
+      'font-serif text-forest-ink',
+      headingTag === 'h1' ? 'display-hero' : 'display-section',
+    ]}
+  >
+    {title}
+  </Heading>
+  {
+    subtitle && (
+      <p class="mt-4 text-base leading-relaxed text-charcoal-muted md:text-[1.0625rem]">
+        {subtitle}
+      </p>
+    )
+  }
+</div>

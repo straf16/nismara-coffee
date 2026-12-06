@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #FAF9F6;
+    color: #1E221E;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: #FAF9F6;
+    color: #1E221E;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Restore pointer affordance across interactive controls after Tailwind preflight */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast keyboard focus ring across light and Deep Forest surfaces */
+  :focus-visible {
+    outline: 2px solid #546652;
+    outline-offset: 3px;
+  }
+
+  .surface-forest :focus-visible {
+    outline-color: #F2E3BA;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@layer components {
+  .editorial-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .display-hero {
+    font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+    line-height: 1.06;
+    font-weight: 500;
+  }
+
+  .display-section {
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    line-height: 1.12;
+    font-weight: 500;
+  }
+
+  .display-card {
+    font-size: clamp(1.45rem, 2vw, 1.8rem);
+    line-height: 1.2;
+    font-weight: 500;
+  }
+
+  .botanical-rule {
+    height: 1px;
+    background-color: #E4E2DC;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    background-color: #546652;
+    color: #FFFFFF;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border: 1px solid #546652;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #3E4D3C;
+    border-color: #3E4D3C;
+  }
+
+  .btn-primary:active {
+    background-color: #2C372B;
+    transform: translateY(1px);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.55;
+    transform: none;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #3E4D3C;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border: 1px solid #546652;
+    transition: background-color 180ms ease, color 180ms ease, transform 140ms ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #EEF2EC;
+    color: #1E221E;
+  }
+
+  .btn-secondary:active {
+    background-color: #E2E9DF;
+    transform: translateY(1px);
+  }
+
+  .btn-on-forest {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    background-color: #FAF9F6;
+    color: #2C372B;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border: 1px solid #FAF9F6;
+    transition: background-color 180ms ease, color 180ms ease, transform 140ms ease;
+  }
+
+  .btn-on-forest:hover {
+    background-color: #F2E3BA;
+    border-color: #F2E3BA;
+    color: #1E221E;
+  }
+
+  .btn-on-forest:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Motion dial 2: subtle entrance reveal only when user allows motion and JS activates it */
+@media (prefers-reduced-motion: no-preference) {
+  .js-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 420ms ease, transform 420ms ease;
+  }
+
+  .js-ready [data-reveal='visible'] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
